@@ -95,7 +95,6 @@
   const Hero = () => html`<section className="hero" id="top" aria-labelledby="hero-title">
     <div className="container">
       <div>
-        <div className="badge"><span className="live" aria-hidden="true"></span>${C.person.availability}</div>
         <p className="who"><b>${C.person.name}</b> · ${C.person.titles}</p>
         <h1 id="hero-title">${C.person.headline.map((l) => html`<span key=${l}>${l}</span>`)}</h1>
         <p className="intro">${C.person.intro}</p>
@@ -204,7 +203,6 @@
   const Experience = () => html`<section className="section" id="experience" aria-labelledby="exp-title">
     <div className="container">
       <h2 id="exp-title">Experience</h2>
-      <p className="lede">Paid QA work, unpaid projects and earlier engineering work, each labelled for what it was.</p>
       <div className="timeline">
         ${C.experience.map((j) => html`<article className="job" key=${j.role + j.org}>
           <div className="when"><b>${j.role}</b><span className="org">${j.org}</span><br />${j.dates}<br />${j.type}</div>
@@ -386,7 +384,7 @@
         <a href=${C.person.linkedin}>LinkedIn</a>
         <a href=${mailto}>Email</a>
         ${hasResume ? html`<a href=${C.person.resumeUrl} download>Resume</a>` : html`<a href=${mailto + "?subject=Resume%20request"}>Request resume</a>`}
-        <button type="button" className="linkbtn" onClick=${() => { window.scrollTo({ top: 0, behavior: "smooth" }); document.querySelector(".brand")?.focus(); }}>Back to top ↑</button>
+        <button type="button" className="linkbtn" onClick=${() => { const b = document.querySelector(".brand"); if (b) b.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</button>
       </nav>
     </div>
   </footer>`;
