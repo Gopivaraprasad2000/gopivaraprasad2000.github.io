@@ -10,7 +10,7 @@
 window.PORTFOLIO = {
   person: {
     name: "Gopi Varaprasad Kosuri",
-    shortName: "Gopi Kosuri",
+    shortName: "Gopi Varaprasad Kosuri",
     monogram: "GK",
     titles: "QA Engineer | Software Test Engineer | QA Analyst",
     availability: "Available for QA opportunities",
